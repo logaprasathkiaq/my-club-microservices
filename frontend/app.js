@@ -6,9 +6,9 @@
 // Change these to your EC2 public IP when deploying:
 //   e.g. "http://<EC2_PUBLIC_IP>:5001"
 const API = {
-    clubs:   "http://localhost:5001",
-    members: "http://localhost:5002",
-    events:  "http://localhost:5003",
+    clubs:   "http://3.108.181.63:5001",
+    members: "http://3.108.181.63:5002",
+    events:  "http://3.108.181.63:5003",
 };
 
 
