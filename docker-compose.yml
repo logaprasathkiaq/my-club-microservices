@@ -13,8 +13,8 @@ services:
     build:
       context: .
       args:
-        SERVICE_DIR: event_service
-    container_name: event-service
+        SERVICE_DIR: member_service
+    container_name: member-service
     ports:
       - "5002:5002"
     restart: always
@@ -23,8 +23,8 @@ services:
     build:
       context: .
       args:
-        SERVICE_DIR: member_service
-    container_name: member-service
+        SERVICE_DIR: event_service
+    container_name: event-service
     ports:
       - "5003:5003"
     restart: always
