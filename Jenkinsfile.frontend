@@ -1,0 +1,22 @@
+pipeline {
+    agent any
+
+    environment {
+        S3_BUCKET  = "s3-demo-dec04"
+        AWS_REGION = "ap-south-1"
+    }
+
+    stages {
+        stage('Deploy Frontend to S3') {
+            steps {
+                git branch: 'main',
+		credentialsId: 'project-git',
+		url: 'https://github.com/logaprasathkiaq/my-club-microservices.git'
+
+                dir('frontend') {
+                    sh "aws s3 sync . s3://${S3_BUCKET} --delete --region ${AWS_REGION}"
+                }
+            }
+        }
+    }
+}
