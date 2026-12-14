@@ -1,0 +1,30 @@
+services:
+  club-service:
+    build:
+      context: .
+      args:
+        SERVICE_DIR: club_service
+    container_name: club-service
+    ports:
+      - "5001:5001"
+    restart: always
+
+  event-service:
+    build:
+      context: .
+      args:
+        SERVICE_DIR: event_service
+    container_name: event-service
+    ports:
+      - "5002:5002"
+    restart: always
+
+  member-service:
+    build:
+      context: .
+      args:
+        SERVICE_DIR: member_service
+    container_name: member-service
+    ports:
+      - "5003:5003"
+    restart: always
