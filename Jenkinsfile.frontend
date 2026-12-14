@@ -14,7 +14,7 @@ pipeline {
                     url: 'https://github.com/logaprasathkiaq/my-club-microservices.git'
 
                 dir('frontend') {
-                    withAWS(credentials: 'PI-AWS', region: "${AWS_REGION}") {
+                    withAWS(credentials: 'PT-AWS', region: "${AWS_REGION}") {
                         sh "aws s3 sync . s3://${S3_BUCKET} --delete"
                     }
                 }
