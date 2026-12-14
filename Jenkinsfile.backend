@@ -1,0 +1,33 @@
+pipeline {
+    agent any
+
+    environment {
+        EC2_IP   = "3.108.181.63" 
+        REPO_URL = "https://github.com/logaprasathkiaq/my-club-microservices.git"
+    }
+
+    stages {
+        stage('Deploy Backend via Docker Compose') {
+            steps {
+                sshagent(['ec2_key']) {
+                    sh """
+                        ssh -o StrictHostKeyChecking=no ubuntu@${EC2_IP} '
+                            set -e
+                            rm -rf /tmp/repo-temp /home/ubuntu/club-backend
+                            git clone ${REPO_URL} /tmp/repo-temp
+                            mkdir -p /home/ubuntu/club-backend
+
+                            cp -r /tmp/repo-temp/club_service /tmp/repo-temp/event_service /tmp/repo-temp/member_service /home/ubuntu/club-backend/
+                            cp /tmp/repo-temp/requirements.txt /tmp/repo-temp/Dockerfile /tmp/repo-temp/docker-compose.yml /home/ubuntu/club-backend/
+                            rm -rf /tmp/repo-temp
+
+                            cd /home/ubuntu/club-backend
+                            docker compose down || true
+                            docker compose up -d --build
+                        '
+                    """
+                }
+            }
+        }
+    }
+}
